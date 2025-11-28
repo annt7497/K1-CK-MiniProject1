@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Project 1: Chăm Sóc Người Bạn Yêu Mến</title>
+    
+    <!-- 1. Tải Tailwind CSS để làm đẹp (thay vì cài đặt) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Tải Font chữ và Icon -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        /* Hiệu ứng hiện nội dung mượt mà */
+        .step-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+        .step-content.active {
+            max-height: 500px; /* Đủ lớn để hiện nội dung */
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-yellow-50 text-gray-800">
+
+    <!-- HEADER BANNER -->
+    <header class="bg-gradient-to-r from-blue-400 to-purple-500 text-white p-6 rounded-b-[40px] shadow-lg relative overflow-hidden">
+        <!-- Background Decor -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <div class="absolute top-4 left-10 transform rotate-12"><i data-lucide="star" width="64" height="64"></i></div>
+            <div class="absolute bottom-4 right-10 transform -rotate-12"><i data-lucide="heart" width="64" height="64"></i></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-block bg-white/20 px-4 py-1 rounded-full text-sm font-bold mb-2 uppercase tracking-wide">
+                Mini Project 1
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">
+                Chăm Sóc <br class="md:hidden" /> Người Bạn Yêu Mến
+            </h1>
+            <p class="text-lg md:text-xl opacity-90 max-w-2xl mx-auto">
+                Cùng sử dụng trí tuệ nhân tạo (AI) để vẽ nên người bạn thân thiết của em!
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-12">
+        
+        <!-- SECTION 1: GIỚI THIỆU -->
+        <section class="bg-white rounded-3xl p-6 shadow-md border-b-4 border-blue-200">
+            <div class="flex items-start gap-4">
+                <div class="bg-blue-100 p-3 rounded-full text-blue-600 hidden md:block">
+                    <i data-lucide="search" width="32" height="32"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-blue-600 mb-3">Câu chuyện của chúng mình</h2>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Trong cuộc sống, em luôn có những "người bạn" đặc biệt như thú cưng, cây cảnh hay đồ chơi. 
+                        Dự án này sẽ giúp em biến những ý tưởng trong đầu thành bức tranh thật đẹp nhờ vào người trợ lý AI tài ba!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: CHỦ ĐỀ -->
+        <section>
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-purple-600">Em sẽ chọn người bạn nào?</h2>
+                <p class="text-gray-500">Hãy chọn 1 trong 4 chủ đề dưới đây nhé</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Topic 1 -->
+                <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 bg-orange-100 text-orange-600 border-orange-200 shadow-sm transform transition hover:scale-105 cursor-pointer">
+                    <div class="mb-2"><i data-lucide="cat" width="32" height="32"></i></div>
+                    <span class="font-bold text-center">Thú Cưng</span>
+                </div>
+                <!-- Topic 2 -->
+                <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 bg-green-100 text-green-600 border-green-200 shadow-sm transform transition hover:scale-105 cursor-pointer">
+                    <div class="mb-2"><i data-lucide="sprout" width="32" height="32"></i></div>
+                    <span class="font-bold text-center">Cây Cảnh</span>
+                </div>
+                <!-- Topic 3 -->
+                <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 bg-pink-100 text-pink-600 border-pink-200 shadow-sm transform transition hover:scale-105 cursor-pointer">
+                    <div class="mb-2"><i data-lucide="rabbit" width="32" height="32"></i></div>
+                    <span class="font-bold text-center">Vật Nuôi</span>
+                </div>
+                <!-- Topic 4 -->
+                <div class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 bg-blue-100 text-blue-600 border-blue-200 shadow-sm transform transition hover:scale-105 cursor-pointer">
+                    <div class="mb-2"><i data-lucide="gamepad-2" width="32" height="32"></i></div>
+                    <span class="font-bold text-center">Đồ Chơi</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THỜI GIAN & NHIỆM VỤ -->
+        <section class="bg-white rounded-3xl p-6 shadow-md border-b-4 border-green-200">
+            <h2 class="text-2xl font-bold text-green-600 mb-6 flex items-center gap-2">
+                <i data-lucide="calendar"></i> Thời Gian & Nhiệm Vụ
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 relative">
+                <!-- Connector Line -->
+                <div class="hidden md:block absolute left-1/2 top-10 bottom-10 w-1 bg-green-100 -translate-x-1/2 rounded-full"></div>
+
+                <!-- Tiết 1 -->
+                <div class="relative z-10">
+                    <div class="bg-green-50 p-5 rounded-2xl border-2 border-green-100 h-full">
+                        <div class="bg-green-500 text-white w-20 text-center py-1 rounded-full text-sm font-bold mb-3 mx-auto md:mx-0">
+                            Tiết 1
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 text-center md:text-left">Chuẩn bị</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2 text-gray-700"><i data-lucide="check-circle" class="text-green-500 w-5 h-5 mt-1 shrink-0"></i> <span>Chọn chủ đề yêu thích.</span></li>
+                            <li class="flex items-start gap-2 text-gray-700"><i data-lucide="check-circle" class="text-green-500 w-5 h-5 mt-1 shrink-0"></i> <span>Viết "câu thần chú" (Prompt) đơn giản.</span></li>
+                            <li class="flex items-start gap-2 text-gray-700"><i data-lucide="check-circle" class="text-green-500 w-5 h-5 mt-1 shrink-0"></i> <span>Chỉnh sửa câu lệnh cho hay hơn.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tiết 2 -->
+                <div class="relative z-10">
+                    <div class="bg-purple-50 p-5 rounded-2xl border-2 border-purple-100 h-full">
+                        <div class="bg-purple-500 text-white w-20 text-center py-1 rounded-full text-sm font-bold mb-3 mx-auto md:mx-0">
+                            Tiết 2
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 text-center md:text-left">Thực hiện</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2 text-gray-700"><i data-lucide="check-circle" class="text-purple-500 w-5 h-5 mt-1 shrink-0"></i> <span>Dùng Gemini tạo hình ảnh.</span></li>
+                            <li class="flex items-start gap-2 text-gray-700"><i data-lucide="check-circle" class="text-purple-500 w-5 h-5 mt-1 shrink-0"></i> <span>Tự đánh giá tranh của mình.</span></li>
+                            <li class="flex items-start gap-2 text-gray-700"><i data-lucide="check-circle" class="text-purple-500 w-5 h-5 mt-1 shrink-0"></i> <span>Nộp bài lên Padlet.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: HÀNH TRÌNH 5 BƯỚC (ACCORDION) -->
+        <section>
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">
+                <span class="bg-yellow-200 px-4 py-1 rounded-full">Hành Trình 5 Bước</span>
+            </h2>
+            <div class="space-y-4" id="steps-container">
+                <!-- Các bước sẽ được sinh ra ở đây hoặc viết tĩnh -->
+                <!-- Viết tĩnh để dễ copy -->
+                
+                <!-- Bước 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-gray-100 overflow-hidden">
+                    <button onclick="toggleStep(1)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 rounded-full bg-gray-100 text-gray-500 step-icon-1"><i data-lucide="heart"></i></div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">Bước 1: Chọn người bạn đồng hành</h3>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="text-gray-400" id="icon-1"></i>
+                    </button>
+                    <div id="content-1" class="step-content px-5 ml-16 md:ml-20">
+                        <div class="bg-blue-50 p-4 rounded-xl text-blue-800 text-sm mb-4">
+                            <strong>Chi tiết: </strong> Khoanh tròn vào phiếu học tập chủ đề con chọn.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bước 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-gray-100 overflow-hidden">
+                    <button onclick="toggleStep(2)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 rounded-full bg-gray-100 text-gray-500 step-icon-2"><i data-lucide="lightbulb"></i></div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">Bước 2: Viết câu thần chú (Prompt)</h3>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="text-gray-400" id="icon-2"></i>
+                    </button>
+                    <div id="content-2" class="step-content px-5 ml-16 md:ml-20">
+                        <div class="bg-blue-50 p-4 rounded-xl text-blue-800 text-sm mb-4">
+                            <strong>Chi tiết: </strong>
+                            <p class="mb-2">Con có thể tự viết hoặc chọn mẫu:</p>
+                            <ul class="list-disc pl-5">
+                                <li>"Một chú chó màu vàng đang chơi bóng"</li>
+                                <li>"Một chậu cây xanh đặt bên cửa sổ"</li>
+                                <li>"Một chú mèo dễ thương đang nằm ngủ"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bước 3 -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-gray-100 overflow-hidden">
+                    <button onclick="toggleStep(3)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 rounded-full bg-gray-100 text-gray-500 step-icon-3"><i data-lucide="image"></i></div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">Bước 3: Nhờ AI vẽ tranh</h3>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="text-gray-400" id="icon-3"></i>
+                    </button>
+                    <div id="content-3" class="step-content px-5 ml-16 md:ml-20">
+                        <div class="bg-blue-50 p-4 rounded-xl text-blue-800 text-sm mb-4">
+                            <strong>Chi tiết: </strong> Gõ câu lệnh vào máy tính. Chọn bức tranh con thấy giống ý tưởng của con nhất.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bước 4 -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-gray-100 overflow-hidden">
+                    <button onclick="toggleStep(4)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 rounded-full bg-gray-100 text-gray-500 step-icon-4"><i data-lucide="check-circle"></i></div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">Bước 4: Tự chấm điểm</h3>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="text-gray-400" id="icon-4"></i>
+                    </button>
+                    <div id="content-4" class="step-content px-5 ml-16 md:ml-20">
+                        <div class="bg-blue-50 p-4 rounded-xl text-blue-800 text-sm mb-4">
+                            <strong>Chi tiết: </strong> Tranh có đúng chủ đề không? Có đẹp không? Nếu chưa ưng ý, con hãy sửa lại câu thần chú nhé!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bước 5 -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-gray-100 overflow-hidden">
+                    <button onclick="toggleStep(5)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 rounded-full bg-gray-100 text-gray-500 step-icon-5"><i data-lucide="upload"></i></div>
+                            <div>
+                                <h3 class="font-bold text-lg text-gray-800">Bước 5: Nộp bài</h3>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-down" class="text-gray-400" id="icon-5"></i>
+                    </button>
+                    <div id="content-5" class="step-content px-5 ml-16 md:ml-20">
+                        <div class="bg-blue-50 p-4 rounded-xl text-blue-800 text-sm mb-4">
+                            <strong>Chi tiết: </strong> Tải ảnh về máy (đuôi .png hoặc .jpg). Nộp lên link Padlet cô giáo gửi.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5: ĐÁNH GIÁ -->
+        <section class="bg-white rounded-3xl p-8 shadow-lg border-t-8 border-yellow-400">
+            <div class="text-center mb-8">
+                <div class="inline-block p-3 bg-yellow-100 rounded-full text-yellow-600 mb-3">
+                    <i data-lucide="award" width="40" height="40"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Làm sao để đạt điểm cao?</h2>
+                <p class="text-gray-500">Hãy cố gắng thu thập thật nhiều sao nhé!</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Rubric 1 -->
+                <div class="bg-yellow-50 rounded-2xl p-5 text-center border border-yellow-100 flex flex-col items-center">
+                    <h3 class="font-bold text-lg text-yellow-800 mb-2">Chọn đúng chủ đề</h3>
+                    <p class="text-sm text-gray-600 mb-4 flex-grow">Tranh vẽ đúng là con vật/đồ vật con đã chọn.</p>
+                    <div class="flex gap-1 text-yellow-400">
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                    </div>
+                </div>
+                <!-- Rubric 2 -->
+                <div class="bg-yellow-50 rounded-2xl p-5 text-center border border-yellow-100 flex flex-col items-center">
+                    <h3 class="font-bold text-lg text-yellow-800 mb-2">Câu lệnh (Prompt)</h3>
+                    <p class="text-sm text-gray-600 mb-4 flex-grow">Viết được câu mô tả rõ ràng, đầy đủ chi tiết.</p>
+                    <div class="flex gap-1 text-yellow-400">
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                    </div>
+                </div>
+                <!-- Rubric 3 -->
+                <div class="bg-yellow-50 rounded-2xl p-5 text-center border border-yellow-100 flex flex-col items-center">
+                    <h3 class="font-bold text-lg text-yellow-800 mb-2">Sản phẩm cuối cùng</h3>
+                    <p class="text-sm text-gray-600 mb-4 flex-grow">Hình ảnh đẹp, rõ nét, giống với ý tưởng ban đầu.</p>
+                    <div class="flex gap-1 text-yellow-400">
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                        <i data-lucide="star" class="fill-current"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center pb-8">
+            <p class="text-gray-400 font-medium">Chúc các em có những tác phẩm thật tuyệt vời!</p>
+            <p class="text-xs text-gray-300 mt-2">© Vinschool AI Project</p>
+        </footer>
+
+    </main>
+
+    <!-- SCRIPT ĐỂ CHẠY CÁC TÍNH NĂNG -->
+    <script>
+        // 1. Kích hoạt Icon
+        lucide.createIcons();
+
+        // 2. Xử lý logic đóng mở (Accordion)
+        let activeStep = null;
+
+        function toggleStep(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            const stepIcon = document.querySelector(`.step-icon-${id}`);
+
+            // Nếu đang mở cái này thì đóng lại
+            if (activeStep === id) {
+                content.classList.remove('active');
+                content.style.paddingBottom = "0px";
+                
+                // Reset màu icon
+                stepIcon.classList.remove('bg-blue-500', 'text-white');
+                stepIcon.classList.add('bg-gray-100', 'text-gray-500');
+                
+                activeStep = null;
+            } else {
+                // Đóng cái cũ đang mở (nếu có)
+                if (activeStep !== null) {
+                    const oldContent = document.getElementById(`content-${activeStep}`);
+                    const oldStepIcon = document.querySelector(`.step-icon-${activeStep}`);
+                    oldContent.classList.remove('active');
+                    oldContent.style.paddingBottom = "0px";
+                    oldStepIcon.classList.remove('bg-blue-500', 'text-white');
+                    oldStepIcon.classList.add('bg-gray-100', 'text-gray-500');
+                }
+
+                // Mở cái mới
+                content.classList.add('active');
+                content.style.paddingBottom = "1.25rem"; // pb-5
+
+                // Đổi màu icon
+                stepIcon.classList.remove('bg-gray-100', 'text-gray-500');
+                stepIcon.classList.add('bg-blue-500', 'text-white');
+
+                activeStep = id;
+            }
+        }
+    </script>
+</body>
+</html>
